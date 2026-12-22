@@ -20,6 +20,7 @@ pygame.display.set_caption("小恐龍")
 #載入圖片
 chi_img = pygame.image.load(os.path.join("自主學習","img", "chi.png")).convert_alpha()
 rock_img = pygame.image.load(os.path.join("自主學習","img", "rock.png")).convert_alpha()
+background_img = pygame.image.load(os.path.join("自主學習","img", "background.png")).convert()
 
 d_anim = {}
 d_anim['rg'] = []
@@ -92,7 +93,7 @@ def draw_health(surf, hp, x, y):
     fill_rect = pygame.Rect(x, y, fill, BAR_HEIGHT) #填充生命條
     pygame.draw.rect(surf, GREEN, fill_rect) #把矩形畫出 畫在什麼平面，填充顏色，填充甚麼(實心)
     pygame.draw.rect(surf, BLACK, outline_rect, 2) #(外框)
-
+    
 class Player(pygame.sprite.Sprite):
     def __init__(self): #初始設定
         pygame.sprite.Sprite.__init__(self)
@@ -171,8 +172,8 @@ class Rock(pygame.sprite.Sprite):
             self.rect.y = random.randrange(-100, -40) 
             self.speedy = random.randrange(2, 10) 
             self.speedx = random.randrange(-3, 3) 
-pygame.mixer.music.play(-1)
 
+pygame.mixer.music.play(-1)
 #遊戲迴圈
 show_init = True #初始畫面顯示
 running = True
@@ -227,6 +228,7 @@ while running:
             
             # 先顯示最後的血量
             screen.fill(WHITE)
+            screen.blit(background_img, (0,0))
             all_sprites.draw(screen)
             draw_health(screen, player.health, 5, 750)
             draw_text(screen, f"分數:{score}", 30, WIDE/2, 10)
@@ -242,6 +244,7 @@ while running:
 
     #顯示畫面
     screen.fill(WHITE) #畫面顏色，輸入三個數值分別代表R G B
+    screen.blit(background_img, (0,0))
     all_sprites.draw(screen) #把all_sprites裡的東西畫到畫面上
     draw_health(screen, player.health, 5, 750)
     draw_text(screen, f"分數:{score}", 30, WIDE/2, 10)
