@@ -38,6 +38,11 @@ for i in range(24): #把七張圖片載入列表
     elif 18 <= i <= 23:
         d_anim['up'].append(pygame.transform.scale(d_img, (100,90)))
 
+#載入音樂
+eat_sound = pygame.mixer.Sound(os.path.join("自主學習","sound", "eat.wav"))
+pygame.mixer.music.load(os.path.join("自主學習","sound", "background.ogg"))
+pygame.mixer.music.set_volume(0.5)
+
 #文字
 #font_name = pygame.font.match_font('arial') #引入字體
 font_name = os.path.join("自主學習","font.ttf")
@@ -166,6 +171,7 @@ class Rock(pygame.sprite.Sprite):
             self.rect.y = random.randrange(-100, -40) 
             self.speedy = random.randrange(2, 10) 
             self.speedx = random.randrange(-3, 3) 
+pygame.mixer.music.play(-1)
 
 #遊戲迴圈
 show_init = True #初始畫面顯示
@@ -204,6 +210,7 @@ while running:
     all_sprites.update() #執行群組裡每個物件的更新
     hits = pygame.sprite.spritecollide(player, chis , True, pygame.sprite.collide_circle)
     for hit in hits:
+        eat_sound.play()
         score += 1
         c = Chi()
         all_sprites.add(c)

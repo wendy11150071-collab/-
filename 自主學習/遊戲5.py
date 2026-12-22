@@ -13,6 +13,7 @@ BLACK = (0,0,0)
 
 #遊戲初始化and創建視窗
 pygame.init() #pygame出始化
+pygame.mixer.init() #音樂初始化
 screen = pygame.display.set_mode((WIDE, HIGHT)) #螢幕大小
 clock = pygame.time.Clock() #對時間的管理操控
 pygame.display.set_caption("小恐龍")
@@ -39,6 +40,10 @@ for i in range(24): #把七張圖片載入列表
         d_anim['dn'].append(pygame.transform.scale(d_img, (100,90)))
     elif 18 <= i <= 23:
         d_anim['up'].append(pygame.transform.scale(d_img, (100,90)))
+
+#載入音樂
+eat_sound = pygame.mixer.Sound(os.path.join("自主學習","sound", "eat.wav"))
+
 
 #文字
 #font_name = pygame.font.match_font('arial') #引入字體
@@ -221,6 +226,7 @@ while running:
     hits = pygame.sprite.spritecollide(player, chis , True, pygame.sprite.collide_circle)
     for hit in hits:
         score += 1
+        eat_sound.play()
         c = Chi()
         all_sprites.add(c)
         chis.add(c)
